@@ -1,0 +1,24 @@
+{
+  "name": "bizmart-ecommerce",
+  "version": "1.0.0",
+  "description": "E-commerce platform with microservices architecture",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:auth\" \"npm run dev:product\" \"npm run dev:order\" \"npm run dev:notification\" \"npm run dev:frontend\"",
+    "dev:auth": "cd services/auth-service && npm run dev",
+    "dev:product": "cd services/product-service && npm run dev",
+    "dev:order": "cd services/order-service && npm run dev",
+    "dev:notification": "cd services/notification-service && npm run dev",
+    "dev:frontend": "cd frontend && npm start",
+    "install:all": "npm install && cd services/auth-service && npm install && cd ../product-service && npm install && cd ../order-service && npm install && cd ../notification-service && npm install && cd ../../frontend && npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "dependencies": {
+    "express-mongo-sanitize": "^2.2.0",
+    "express-rate-limit": "^8.1.0",
+    "express-validator": "^7.3.0",
+    "helmet": "^8.1.0",
+    "xss-clean": "^0.1.4"
+  }
+}

@@ -1,0 +1,1025 @@
+{
+	"info": {
+		"_postman_id": "bizmart-api-collection-v1",
+		"name": "BizMart E-Commerce API",
+		"description": "Complete API collection for BizMart e-commerce platform including Auth, Product, Order, and Notification services",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "bizmart-team"
+	},
+	"item": [
+		{
+			"name": "Auth Service",
+			"item": [
+				{
+					"name": "Register User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\",\n  \"role\": \"customer\"\n}"
+						},
+						"url": {
+							"raw": "{{AUTH_URL}}/api/auth/register",
+							"host": [
+								"{{AUTH_URL}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"register"
+							]
+						},
+						"description": "Register a new user (customer or admin)"
+					},
+					"response": []
+				},
+				{
+					"name": "Register Admin",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Admin User\",\n  \"email\": \"admin@bizmart.com\",\n  \"password\": \"admin123\",\n  \"role\": \"admin\"\n}"
+						},
+						"url": {
+							"raw": "{{AUTH_URL}}/api/auth/register",
+							"host": [
+								"{{AUTH_URL}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"register"
+							]
+						},
+						"description": "Register an admin user"
+					},
+					"response": []
+				},
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.environment.set(\"AUTH_TOKEN\", jsonData.token);",
+									"    console.log(\"Token saved:\", jsonData.token);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{AUTH_URL}}/api/auth/login",
+							"host": [
+								"{{AUTH_URL}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						},
+						"description": "Login and get JWT token (automatically saves to environment)"
+					},
+					"response": []
+				},
+				{
+					"name": "Login Admin",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.environment.set(\"ADMIN_TOKEN\", jsonData.token);",
+									"    console.log(\"Admin token saved:\", jsonData.token);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"admin@bizmart.com\",\n  \"password\": \"admin123\"\n}"
+						},
+						"url": {
+							"raw": "{{AUTH_URL}}/api/auth/login",
+							"host": [
+								"{{AUTH_URL}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						},
+						"description": "Admin login (automatically saves admin token)"
+					},
+					"response": []
+				},
+				{
+					"name": "Verify Token",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{AUTH_TOKEN}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{AUTH_URL}}/api/auth/verify",
+							"host": [
+								"{{AUTH_URL}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"verify"
+							]
+						},
+						"description": "Verify JWT token and get user info"
+					},
+					"response": []
+				},
+				{
+					"name": "Get User by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{AUTH_URL}}/api/auth/user/:userId",
+							"host": [
+								"{{AUTH_URL}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"user",
+								":userId"
+							],
+							"variable": [
+								{
+									"key": "userId",
+									"value": "USER_ID_HERE"
+								}
+							]
+						},
+						"description": "Get user details by ID (internal service call)"
+					},
+					"response": []
+				},
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{AUTH_URL}}/health",
+							"host": [
+								"{{AUTH_URL}}"
+							],
+							"path": [
+								"health"
+							]
+						},
+						"description": "Check auth service health"
+					},
+					"response": []
+				}
+			],
+			"description": "Authentication and user management endpoints"
+		},
+		{
+			"name": "Product Service",
+			"item": [
+				{
+					"name": "Get All Products",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{PRODUCT_URL}}/api/products?page=1&limit=10",
+							"host": [
+								"{{PRODUCT_URL}}"
+							],
+							"path": [
+								"api",
+								"products"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								},
+								{
+									"key": "category",
+									"value": "Electronics",
+									"disabled": true
+								},
+								{
+									"key": "minPrice",
+									"value": "100",
+									"disabled": true
+								},
+								{
+									"key": "maxPrice",
+									"value": "1000",
+									"disabled": true
+								},
+								{
+									"key": "sort",
+									"value": "price_asc",
+									"disabled": true
+								},
+								{
+									"key": "search",
+									"value": "laptop",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Get all products with pagination, filters, sorting, and search"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Product by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{PRODUCT_URL}}/api/products/:id",
+							"host": [
+								"{{PRODUCT_URL}}"
+							],
+							"path": [
+								"api",
+								"products",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "PRODUCT_ID_HERE"
+								}
+							]
+						},
+						"description": "Get single product by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Product (Admin)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{ADMIN_TOKEN}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Premium Laptop\",\n  \"description\": \"High-performance laptop for professionals\",\n  \"price\": 89999,\n  \"category\": \"Electronics\",\n  \"stock\": 50,\n  \"image\": \"https://images.unsplash.com/photo-1496181133206-80ce9b88a853\"\n}"
+						},
+						"url": {
+							"raw": "{{PRODUCT_URL}}/api/products",
+							"host": [
+								"{{PRODUCT_URL}}"
+							],
+							"path": [
+								"api",
+								"products"
+							]
+						},
+						"description": "Create new product (Admin only)"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Product (Admin)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{ADMIN_TOKEN}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Premium Laptop Pro\",\n  \"price\": 94999,\n  \"stock\": 45\n}"
+						},
+						"url": {
+							"raw": "{{PRODUCT_URL}}/api/products/:id",
+							"host": [
+								"{{PRODUCT_URL}}"
+							],
+							"path": [
+								"api",
+								"products",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "PRODUCT_ID_HERE"
+								}
+							]
+						},
+						"description": "Update product (Admin only)"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Inventory (Admin)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{ADMIN_TOKEN}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"stock\": 100\n}"
+						},
+						"url": {
+							"raw": "{{PRODUCT_URL}}/api/products/:id/inventory",
+							"host": [
+								"{{PRODUCT_URL}}"
+							],
+							"path": [
+								"api",
+								"products",
+								":id",
+								"inventory"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "PRODUCT_ID_HERE"
+								}
+							]
+						},
+						"description": "Update product inventory (Admin only)"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Product (Admin)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{ADMIN_TOKEN}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{PRODUCT_URL}}/api/products/:id",
+							"host": [
+								"{{PRODUCT_URL}}"
+							],
+							"path": [
+								"api",
+								"products",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "PRODUCT_ID_HERE"
+								}
+							]
+						},
+						"description": "Delete product (Admin only)"
+					},
+					"response": []
+				},
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{PRODUCT_URL}}/health",
+							"host": [
+								"{{PRODUCT_URL}}"
+							],
+							"path": [
+								"health"
+							]
+						},
+						"description": "Check product service health"
+					},
+					"response": []
+				}
+			],
+			"description": "Product catalog and inventory management"
+		},
+		{
+			"name": "Order Service",
+			"item": [
+				{
+					"name": "Cart Operations",
+					"item": [
+						{
+							"name": "Get Cart",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{AUTH_TOKEN}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{ORDER_URL}}/api/orders/cart",
+									"host": [
+										"{{ORDER_URL}}"
+									],
+									"path": [
+										"api",
+										"orders",
+										"cart"
+									]
+								},
+								"description": "Get user's cart"
+							},
+							"response": []
+						},
+						{
+							"name": "Add to Cart",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{AUTH_TOKEN}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"productId\": \"PRODUCT_ID_HERE\",\n  \"name\": \"Product Name\",\n  \"price\": 999,\n  \"quantity\": 1,\n  \"image\": \"https://example.com/image.jpg\"\n}"
+								},
+								"url": {
+									"raw": "{{ORDER_URL}}/api/orders/cart",
+									"host": [
+										"{{ORDER_URL}}"
+									],
+									"path": [
+										"api",
+										"orders",
+										"cart"
+									]
+								},
+								"description": "Add item to cart"
+							},
+							"response": []
+						},
+						{
+							"name": "Update Cart Item",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{AUTH_TOKEN}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"productId\": \"PRODUCT_ID_HERE\",\n  \"quantity\": 3\n}"
+								},
+								"url": {
+									"raw": "{{ORDER_URL}}/api/orders/cart",
+									"host": [
+										"{{ORDER_URL}}"
+									],
+									"path": [
+										"api",
+										"orders",
+										"cart"
+									]
+								},
+								"description": "Update cart item quantity"
+							},
+							"response": []
+						},
+						{
+							"name": "Remove from Cart",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{AUTH_TOKEN}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"productId\": \"PRODUCT_ID_HERE\"\n}"
+								},
+								"url": {
+									"raw": "{{ORDER_URL}}/api/orders/cart",
+									"host": [
+										"{{ORDER_URL}}"
+									],
+									"path": [
+										"api",
+										"orders",
+										"cart"
+									]
+								},
+								"description": "Remove item from cart"
+							},
+							"response": []
+						},
+						{
+							"name": "Clear Cart",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{AUTH_TOKEN}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{ORDER_URL}}/api/orders/cart/clear",
+									"host": [
+										"{{ORDER_URL}}"
+									],
+									"path": [
+										"api",
+										"orders",
+										"cart",
+										"clear"
+									]
+								},
+								"description": "Clear entire cart"
+							},
+							"response": []
+						}
+					],
+					"description": "Cart management operations"
+				},
+				{
+					"name": "Create Order",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.environment.set(\"ORDER_ID\", jsonData._id);",
+									"    console.log(\"Order ID saved:\", jsonData._id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{AUTH_TOKEN}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": \"USER_ID_HERE\",\n  \"customerEmail\": \"customer@example.com\",\n  \"items\": [\n    {\n      \"productId\": \"PRODUCT_ID_HERE\",\n      \"name\": \"Product Name\",\n      \"quantity\": 2,\n      \"price\": 999,\n      \"image\": \"https://example.com/image.jpg\"\n    }\n  ],\n  \"totalAmount\": 1998,\n  \"shippingAddress\": {\n    \"fullName\": \"John Doe\",\n    \"email\": \"customer@example.com\",\n    \"address\": \"123 Main Street\",\n    \"city\": \"Mumbai\",\n    \"state\": \"Maharashtra\",\n    \"zipCode\": \"400001\",\n    \"phone\": \"+91 9876543210\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{ORDER_URL}}/api/orders",
+							"host": [
+								"{{ORDER_URL}}"
+							],
+							"path": [
+								"api",
+								"orders"
+							]
+						},
+						"description": "Create new order (sends email notification)"
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Orders (Admin)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{ADMIN_TOKEN}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{ORDER_URL}}/api/orders/all",
+							"host": [
+								"{{ORDER_URL}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								"all"
+							]
+						},
+						"description": "Get all orders (Admin only)"
+					},
+					"response": []
+				},
+				{
+					"name": "Get User Orders",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{AUTH_TOKEN}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{ORDER_URL}}/api/orders/user/:userId",
+							"host": [
+								"{{ORDER_URL}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								"user",
+								":userId"
+							],
+							"variable": [
+								{
+									"key": "userId",
+									"value": "USER_ID_HERE"
+								}
+							]
+						},
+						"description": "Get orders for specific user"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Single Order",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{AUTH_TOKEN}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{ORDER_URL}}/api/orders/:id",
+							"host": [
+								"{{ORDER_URL}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{ORDER_ID}}"
+								}
+							]
+						},
+						"description": "Get single order by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Order Status (Admin)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{ADMIN_TOKEN}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": \"processing\"\n}"
+						},
+						"url": {
+							"raw": "{{ORDER_URL}}/api/orders/:id/status",
+							"host": [
+								"{{ORDER_URL}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								":id",
+								"status"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{ORDER_ID}}"
+								}
+							]
+						},
+						"description": "Update order status (Admin only)\nValid statuses: pending, processing, shipped, delivered, cancelled"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Order Status to Shipped (Admin)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{ADMIN_TOKEN}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": \"shipped\",\n  \"trackingNumber\": \"TRK123456789\"\n}"
+						},
+						"url": {
+							"raw": "{{ORDER_URL}}/api/orders/:id/status",
+							"host": [
+								"{{ORDER_URL}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								":id",
+								"status"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{ORDER_ID}}"
+								}
+							]
+						},
+						"description": "Update order status to shipped with tracking number"
+					},
+					"response": []
+				},
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{ORDER_URL}}/health",
+							"host": [
+								"{{ORDER_URL}}"
+							],
+							"path": [
+								"health"
+							]
+						},
+						"description": "Check order service health"
+					},
+					"response": []
+				}
+			],
+			"description": "Order management and cart operations"
+		},
+		{
+			"name": "Notification Service",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{NOTIFICATION_URL}}/health",
+							"host": [
+								"{{NOTIFICATION_URL}}"
+							],
+							"path": [
+								"health"
+							]
+						},
+						"description": "Check notification service health"
+					},
+					"response": []
+				}
+			],
+			"description": "Notification service (handles email notifications via RabbitMQ)"
+		}
+	],
+	"variable": [
+		{
+			"key": "AUTH_URL",
+			"value": "http://localhost:3001",
+			"type": "string"
+		},
+		{
+			"key": "PRODUCT_URL",
+			"value": "http://localhost:3002",
+			"type": "string"
+		},
+		{
+			"key": "ORDER_URL",
+			"value": "http://localhost:3003",
+			"type": "string"
+		},
+		{
+			"key": "NOTIFICATION_URL",
+			"value": "http://localhost:3004",
+			"type": "string"
+		},
+		{
+			"key": "AUTH_TOKEN",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "ADMIN_TOKEN",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "ORDER_ID",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
+
